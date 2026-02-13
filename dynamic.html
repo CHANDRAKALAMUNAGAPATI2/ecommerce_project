@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>E-Commerce Platform</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header style="background-color: #2C3E50; padding: 20px 0; text-align: center;">
+  <h1 style="color: white; font-size: 36px; font-weight: bold;">Electronic Devices Store</h1>
+  <nav class="nav" style="margin-top: 10px;">
+    <button onclick="filterByCategory('all')" style="background-color: #3498DB; color: white; padding: 10px 20px; margin: 5px; border: none; border-radius: 5px; cursor: pointer; font-size: 14px;">All</button>
+    <button onclick="filterByCategory('smartphones')" style="background-color: #E74C3C; color: white; padding: 10px 20px; margin: 5px; border: none; border-radius: 5px; cursor: pointer; font-size: 14px;">Smartphones</button>
+    <button onclick="filterByCategory('laptops')" style="background-color: #2ECC71; color: white; padding: 10px 20px; margin: 5px; border: none; border-radius: 5px; cursor: pointer; font-size: 14px;">Laptops</button>
+    <button onclick="filterByCategory('tablets')" style="background-color: #F39C12; color: white; padding: 10px 20px; margin: 5px; border: none; border-radius: 5px; cursor: pointer; font-size: 14px;">Tablets</button>
+    <button onclick="filterByCategory('accessories')" style="background-color: #9B59B6; color: white; padding: 10px 20px; margin: 5px; border: none; border-radius: 5px; cursor: pointer; font-size: 14px;">Accessories</button>
+    <button onclick="showAdminPanel()" style="background-color: #34495E; color: white; padding: 10px 20px; margin: 5px; border: none; border-radius: 5px; cursor: pointer; font-size: 14px;">Admin Panel</button>
+  </nav>
+</header>
+
+<main id="main-content" class="main-content">
+  <div id="product-list-container" class="product-list-container">
+    <section id="product-list" class="product-list"></section>
+  </div>
+
+  <!-- Admin Panel (Hidden by default) -->
+  <div id="admin-panel" class="admin-panel" style="display: none;">
+    <h3>Admin Product Management</h3>
+    <form id="add-product-form">
+      <label for="product-name">Product Name:</label>
+      <input type="text" id="product-name" required>
+      <label for="product-category">Category:</label>
+      <select id="product-category">
+        <option value="smartphones">Smartphones</option>
+        <option value="laptops">Laptops</option>
+        <option value="tablets">Tablets</option>
+        <option value="accessories">Accessories</option>
+      </select>
+      <label for="product-price">Price:</label>
+      <input type="number" id="product-price" required>
+      <button type="submit">Add Product</button>
+    </form>
+    <h4>Manage Existing Products</h4>
+    <ul id="product-list-admin"></ul>
+  </div>
+
+  <aside id="cart" class="cart">
+    <h3>Shopping Cart</h3>
+    <ul id="cart-items"></ul>
+    <p>Total: <span id="total-price">$0</span></p>
+  </aside>
+</main>
+
+<footer>
+  <p>&copy; 2024 Electronic Devices Store</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

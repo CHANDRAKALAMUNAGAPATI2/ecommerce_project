@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Wishlist</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/js/all.min.js" integrity="sha512-b+nQTCdtTBIRIbraqNEwsjB6UvL3UEMkXnhzd8awtCYh0Kcsjl9uEgwVFVbhoj3uu1DO1ZMacNvLoyJJiNfcvg==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f4f4f4;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      flex-direction: column;
+    }
+      .navbar {
+            background-color: #333;
+            padding: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 100;
+        }
+
+        .nav-left, .nav-right {
+            display: flex;
+            align-items: center;
+        }
+
+        .nav-item {
+            color: white;
+            text-decoration: none;
+            margin: 0 15px;
+            font-size: 30px;
+        }
+
+        .nav-item:hover {
+            color: #3498DB;
+            font-size: 40px;
+        }
+
+    .wishlist-container {
+      width: 90%;
+      max-width: 1200px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 20px;
+      padding: 20px;
+      margin-top: 1.8in;
+    }
+    .product-card {
+      background-color: #fff;
+      border-radius: 8px;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+      width: 200px;
+      padding: 15px;
+      text-align: center;
+    }
+    .product-image {
+      width: 100%;
+      border-radius: 8px;
+      margin-bottom: 10px;
+    }
+    .remove-btn, .add-to-cart-btn {
+      background-color: #ff4d4d;
+      color: white;
+      padding: 5px 10px;
+      border-radius: 20px;
+      border: none;
+      cursor: pointer;
+    }
+.add-to-cart-btn{
+background-color:darkgreen;
+}
+  </style>
+</head>
+<body>
+  <header class="navbar">
+    <div class="nav-left">
+      <a href="home.html" class="nav-item"><i class="fas fa-home"></i></a>
+    </div>
+    <h1 style="color:white">Your wish list 🤍 </h1>
+    <div class="nav-right">
+      <a href="index.html" class="nav-item"><i class="fas fa-shopping-bag"></i></a>
+      <a href="wishlist.html" class="nav-item"><i class="fas fa-heart"></i></a>
+      <a href="cart.html" class="nav-item"><i class="fas fa-shopping-cart"></i></a>
+    </div>
+  </header>
+
+  <div class="wishlist-container" id="wishlist-container">
+    <p class="empty-wishlist">Your wishlist is empty.</p>
+  </div>
+  <script>
+    function loadWishlist() {
+      const wishlistContainer = document.getElementById('wishlist-container');
+      const wishlist = JSON.parse(localStorage.getItem("wishlist")) || [];
+      wishlistContainer.innerHTML = '';
+      if (wishlist.length === 0) {
+        wishlistContainer.innerHTML = '<p class="empty-wishlist">Your wishlist is empty.</p>';
+        return;
+      }
+      wishlist.forEach((productName) => {
+        const product = getProductDetails(productName);
+        const productCard = document.createElement('div');
+        productCard.className = 'product-card';
+        productCard.innerHTML = `
+          <img class="product-image" src="${product.image}" alt="${product.name}">
+          <p class="product-name">${product.name}</p>
+          <p class="product-price">$${product.price.toFixed(2)}</p>
+          <button class="remove-btn" onclick="removeFromWishlist('${product.name}')">Remove</button>
+          <button class="add-to-cart-btn" onclick="addToCart('${product.name}')">Add to Cart</button>
+        `;
+        wishlistContainer.appendChild(productCard);
+      });
+    }
+    function getProductDetails(name) {
+  const products = [
+        { name: "iPhone 13", price: 799.00, image: "iPhone 13.jpg" },
+        { name: "Samsung Galaxy S21", price: 899.00, image: "Samsung Galaxy S21.jpg" },
+        { name: "Google Pixel 6", price: 749.00, image: "Google Pixel 6.jpg" },
+        { name: "OnePlus 9", price: 729.00, image: "OnePlus 9.jpg" },
+        { name: "iPad Air", price: 599.00, image: "iPad Air.jpg" },
+        { name: "Samsung Galaxy Tab S7", price: 649.00, image: "Samsung Galaxy Tab S7.jpg" },
+        { name: "Microsoft Surface Pro 7", price: 799.00, image: "Microsoft Surface Pro 7.jpg" },
+        { name: "Amazon Fire HD 10", price: 149.00, image: "Amazon Fire HD 10.jpg" },
+        { name: "MacBook Pro 16-inch Laptop", price: 2399.00, image: "MacBook Pro 16-inch.jpg" },
+        { name: "Dell XPS 13 Laptop", price: 999.00, image: "Dell XPS 13.jpg" },
+        { name: "HP Spectre x360", price: 1159.00, image: "HP Spectre x360.jpg" },
+        { name: "Microsoft Surface Laptop 4", price: 1399.00, image: "Microsoft Surface Laptop 4.jpg" },
+        { name: "Philips Sonicare Electric Toothbrush", price: 99.00, image: "Philips Sonicare Electric Toothbrush.jpg" },
+        { name: "Razer BlackWidow V3", price: 129.00, image: "Razer BlackWidow V3.jpg" },
+        { name: "Fitbit Charge 5", price: 179.00, image: "Fitbit Charge 5.jpg" },
+        { name: "Nikon D3500 DSLR Camera", price: 449.00, image: "Nikon D3500 DSLR Camera.jpg" },
+        { name: "Apple AirPods Pro", price: 249.00, image: "Apple AirPods Pro.jpg" },
+        { name: "Logitech MX Master 3", price: 99.00, image: "Logitech MX Master 3.jpg" },
+        { name: "Sony WH-1000XM4", price: 348.00, image: "Sony WH-1000XM4.jpg" },
+        { name: "Amazon Echo Dot (4th Gen)", price: 49.00, image: "Amazon Echo Dot (4th Gen).jpg" }
+      ];
+      
+          return products.find(product => product.name === name);
+    }
+    function addToCart(productName) {
+      let cart = JSON.parse(localStorage.getItem("cart")) || [];
+      const product = getProductDetails(productName);
+      if (!product) {
+        alert("Error: Product not found!");
+        return;
+      }
+      let existingItem = cart.find(item => item.name === productName);
+      if (existingItem) {
+        existingItem.quantity += 1;
+      } else {
+        cart.push({ name: product.name, price: product.price, image: product.image, quantity: 1 });
+      }
+      localStorage.setItem("cart", JSON.stringify(cart));
+      alert(`${productName} has been added to your cart.`);
+    }
+    function removeFromWishlist(productName) {
+      let wishlist = JSON.parse(localStorage.getItem("wishlist")) || [];
+      wishlist = wishlist.filter(item => item !== productName);
+      localStorage.setItem("wishlist", JSON.stringify(wishlist));
+      loadWishlist();
+      alert(`${productName} has been removed from your wishlist.`);
+    }
+    document.addEventListener('DOMContentLoaded', loadWishlist);
+  </script>
+</body>
+</html>

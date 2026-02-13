@@ -1,0 +1,90 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Wishlist</title>
+    <link rel="stylesheet" href="order.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/js/all.min.js" integrity="sha512-b+nQTCdtTBIRIbraqNEwsjB6UvL3UEMkXnhzd8awtCYh0Kcsjl9uEgwVFVbhoj3uu1DO1ZMacNvLoyJJiNfcvg==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+</head>
+<body>
+  <header class="navbar">
+    <div class="nav-left">
+      <a href="home.html" class="nav-item"><i class="fas fa-home"></i></a>
+    </div>
+    <h1 style="color:white">Order details</h1>
+    <div class="nav-right">
+      <a href="index.php" class="nav-item"><i class="fas fa-shopping-bag"></i></a>
+      <a href="wishlist.php" class="nav-item"><i class="fas fa-heart"></i></a>
+      <a href="cart.php" class="nav-item"><i class="fas fa-shopping-cart"></i></a>
+    </div>
+  </header>
+
+<div>
+  <div class="container">
+    <h2>Place Your Order</h2>
+    <form id="orderForm">
+        <label for="name">Full Name:</label>
+        <input type="text" id="name" name="name" required>
+
+        <label for="email">E-mail:</label>
+        <input type="email" id="email" name="email" required>
+
+        <label for="phone">Phone Number:</label>
+        <input type="tel" id="phone" name="phone" required>
+
+        <label for="address">Address:</label>
+        <textarea id="address" name="address" rows="4" required></textarea>
+
+        <label for="payment">Payment Option:</label>
+        <select id="payment" name="payment" required>
+            <option value="cod">Cash on Delivery</option>
+            <option value="online">Pay Online</option>
+        </select>
+
+        <button type="submit" id="submitBtn">Submit Order</button>
+        <button type="button" id="payOnlineBtn" class="hidden">Proceed to Payment</button>
+    </form>
+</div>
+</div>
+<script>
+    document.getElementById("payment").addEventListener("change", function() {
+    let payOnlineBtn = document.getElementById("payOnlineBtn");
+    
+    if (this.value === "online") {
+        payOnlineBtn.classList.remove("hidden");
+    } else {
+        payOnlineBtn.classList.add("hidden");
+    }
+});
+
+
+document.getElementById("orderForm").addEventListener("submit", function(event) {
+    event.preventDefault(); // Prevent form submission
+
+    let name = document.getElementById("name").value;
+    let email = document.getElementById("email").value;
+    let phone = document.getElementById("phone").value;
+    let address = document.getElementById("address").value;
+    let payment = document.getElementById("payment").value;
+
+    if (name && email && phone && address && payment) {
+        if (payment === "cod") {
+            alert("Thank you for your order, " + name + "! Your payment method: Cash on Delivery.");
+            this.reset();
+        }
+    } else {
+        alert("Please fill in all fields.");
+    }
+});
+
+document.getElementById("payOnlineBtn").addEventListener("click", function() {
+    alert("Proceed to Pay...");
+    window.location.href = "payment.php"; // Change to your actual payment page URL
+});
+</script>
+
+</body>
+</html>
+
